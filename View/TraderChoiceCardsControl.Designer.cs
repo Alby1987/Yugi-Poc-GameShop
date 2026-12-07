@@ -35,6 +35,7 @@
             this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader5 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader6 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.CardPictureBox = new System.Windows.Forms.PictureBox();
             this.DescriptionRichTextBox = new System.Windows.Forms.RichTextBox();
             this.ResetButton = new System.Windows.Forms.Button();
@@ -54,10 +55,9 @@
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.ColumnCount = 3;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33332F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33334F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33334F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 36.33242F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.33202F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33556F));
             this.tableLayoutPanel1.Controls.Add(this.LeftListView, 0, 0);
             this.tableLayoutPanel1.Controls.Add(this.CardPictureBox, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.DescriptionRichTextBox, 1, 2);
@@ -85,7 +85,8 @@
             this.columnHeader2,
             this.columnHeader3,
             this.columnHeader4,
-            this.columnHeader5});
+            this.columnHeader5,
+            this.columnHeader6});
             this.LeftListView.Dock = System.Windows.Forms.DockStyle.Fill;
             this.LeftListView.FullRowSelect = true;
             this.LeftListView.HideSelection = false;
@@ -93,7 +94,7 @@
             this.LeftListView.MultiSelect = false;
             this.LeftListView.Name = "LeftListView";
             this.tableLayoutPanel1.SetRowSpan(this.LeftListView, 3);
-            this.LeftListView.Size = new System.Drawing.Size(260, 534);
+            this.LeftListView.Size = new System.Drawing.Size(284, 534);
             this.LeftListView.TabIndex = 2;
             this.LeftListView.UseCompatibleStateImageBehavior = false;
             this.LeftListView.View = System.Windows.Forms.View.Details;
@@ -125,13 +126,18 @@
             this.columnHeader5.Text = "J";
             this.columnHeader5.Width = 20;
             // 
+            // columnHeader6
+            // 
+            this.columnHeader6.Text = "*";
+            this.columnHeader6.Width = 20;
+            // 
             // CardPictureBox
             // 
             this.CardPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.CardPictureBox.Location = new System.Drawing.Point(269, 3);
+            this.CardPictureBox.Location = new System.Drawing.Point(293, 3);
             this.CardPictureBox.Name = "CardPictureBox";
             this.tableLayoutPanel1.SetRowSpan(this.CardPictureBox, 2);
-            this.CardPictureBox.Size = new System.Drawing.Size(260, 414);
+            this.CardPictureBox.Size = new System.Drawing.Size(236, 414);
             this.CardPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.CardPictureBox.TabIndex = 3;
             this.CardPictureBox.TabStop = false;
@@ -139,10 +145,10 @@
             // DescriptionRichTextBox
             // 
             this.DescriptionRichTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.DescriptionRichTextBox.Location = new System.Drawing.Point(269, 423);
+            this.DescriptionRichTextBox.Location = new System.Drawing.Point(293, 423);
             this.DescriptionRichTextBox.Name = "DescriptionRichTextBox";
             this.DescriptionRichTextBox.ReadOnly = true;
-            this.DescriptionRichTextBox.Size = new System.Drawing.Size(260, 114);
+            this.DescriptionRichTextBox.Size = new System.Drawing.Size(236, 114);
             this.DescriptionRichTextBox.TabIndex = 4;
             this.DescriptionRichTextBox.Text = "";
             // 
@@ -171,9 +177,9 @@
             // MenuButton
             // 
             this.MenuButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MenuButton.Location = new System.Drawing.Point(269, 543);
+            this.MenuButton.Location = new System.Drawing.Point(293, 543);
             this.MenuButton.Name = "MenuButton";
-            this.MenuButton.Size = new System.Drawing.Size(260, 54);
+            this.MenuButton.Size = new System.Drawing.Size(236, 54);
             this.MenuButton.TabIndex = 0;
             this.MenuButton.Text = "Menu";
             this.MenuButton.UseVisualStyleBackColor = true;
@@ -184,7 +190,7 @@
             this.SearchTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.SearchTextBox.Location = new System.Drawing.Point(3, 543);
             this.SearchTextBox.Name = "SearchTextBox";
-            this.SearchTextBox.Size = new System.Drawing.Size(260, 20);
+            this.SearchTextBox.Size = new System.Drawing.Size(284, 20);
             this.SearchTextBox.TabIndex = 8;
             this.SearchTextBox.TextChanged += new System.EventHandler(this.SearchTextBox_TextChanged);
             // 
@@ -274,5 +280,6 @@
         private System.Windows.Forms.ColumnHeader columnHeader3;
         private System.Windows.Forms.ColumnHeader columnHeader4;
         private System.Windows.Forms.ColumnHeader columnHeader5;
+        private System.Windows.Forms.ColumnHeader columnHeader6;
     }
 }

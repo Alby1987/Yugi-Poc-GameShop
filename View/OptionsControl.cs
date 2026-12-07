@@ -65,5 +65,11 @@ namespace Yugi_Poc_GameShop.View
                 MessageBox.Show(debug, "Chatter Debug", MessageBoxButtons.OK);
             }
         }
+
+        private void StatisticsButton_Click(object sender, EventArgs e)
+        {
+            Reset();
+            _form.OpenStatistics();
+        }
     }
 }

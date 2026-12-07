@@ -42,6 +42,7 @@
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.TokensCountdownLabel = new System.Windows.Forms.Label();
             this.TokenGenerationProgressBar = new System.Windows.Forms.ProgressBar();
+            this.StatisticsButton = new System.Windows.Forms.Button();
             this.OptionsTimer = new System.Windows.Forms.Timer(this.components);
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
@@ -52,8 +53,8 @@
             this.tableLayoutPanel1.ColumnCount = 2;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Controls.Add(this.MenuButton, 0, 6);
-            this.tableLayoutPanel1.Controls.Add(this.OkButton, 1, 6);
+            this.tableLayoutPanel1.Controls.Add(this.MenuButton, 0, 7);
+            this.tableLayoutPanel1.Controls.Add(this.OkButton, 1, 7);
             this.tableLayoutPanel1.Controls.Add(this.label4, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.label6, 0, 3);
             this.tableLayoutPanel1.Controls.Add(this.InstalledGamesLabel, 1, 3);
@@ -62,16 +63,18 @@
             this.tableLayoutPanel1.Controls.Add(this.label8, 0, 5);
             this.tableLayoutPanel1.Controls.Add(this.label9, 1, 5);
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 1, 1);
+            this.tableLayoutPanel1.Controls.Add(this.StatisticsButton, 0, 6);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 7;
+            this.tableLayoutPanel1.RowCount = 8;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 90F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 83.33334F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66666F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel1.Size = new System.Drawing.Size(800, 600);
@@ -80,9 +83,9 @@
             // MenuButton
             // 
             this.MenuButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MenuButton.Location = new System.Drawing.Point(3, 548);
+            this.MenuButton.Location = new System.Drawing.Point(3, 554);
             this.MenuButton.Name = "MenuButton";
-            this.MenuButton.Size = new System.Drawing.Size(394, 49);
+            this.MenuButton.Size = new System.Drawing.Size(394, 43);
             this.MenuButton.TabIndex = 2;
             this.MenuButton.Text = "Menu";
             this.MenuButton.UseVisualStyleBackColor = true;
@@ -91,9 +94,9 @@
             // OkButton
             // 
             this.OkButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.OkButton.Location = new System.Drawing.Point(403, 548);
+            this.OkButton.Location = new System.Drawing.Point(403, 554);
             this.OkButton.Name = "OkButton";
-            this.OkButton.Size = new System.Drawing.Size(394, 49);
+            this.OkButton.Size = new System.Drawing.Size(394, 43);
             this.OkButton.TabIndex = 3;
             this.OkButton.Text = "Ok";
             this.OkButton.UseVisualStyleBackColor = true;
@@ -155,7 +158,7 @@
             this.label8.Dock = System.Windows.Forms.DockStyle.Right;
             this.label8.Location = new System.Drawing.Point(359, 270);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(38, 275);
+            this.label8.Size = new System.Drawing.Size(38, 241);
             this.label8.TabIndex = 10;
             this.label8.Text = "About:";
             // 
@@ -165,10 +168,11 @@
             this.label9.Dock = System.Windows.Forms.DockStyle.Left;
             this.label9.Location = new System.Drawing.Point(403, 270);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(271, 275);
+            this.label9.Size = new System.Drawing.Size(278, 241);
             this.label9.TabIndex = 11;
-            this.label9.Text = "Using part of code from GO-PoC-Toolset by Bitemydusto\r\n\r\nMade by Alby87\r\n\r\nLogo m" +
-    "ade with AI\r\n\r\nThis is a fanwork and is not endorsed by Konami";
+            this.label9.Text = "Using part of code from YGO-PoC-Toolset by Bitemydusto\r\nand Yu-Gi-Oh-Power-of-Cha" +
+    "os-Remake by Johanfer12\r\n\r\nMade by Alby87\r\n\r\nLogo made with AI\r\n\r\nThis is a fanw" +
+    "ork and is not endorsed by Konami";
             // 
             // tableLayoutPanel2
             // 
@@ -203,6 +207,18 @@
             this.TokenGenerationProgressBar.Name = "TokenGenerationProgressBar";
             this.TokenGenerationProgressBar.Size = new System.Drawing.Size(310, 18);
             this.TokenGenerationProgressBar.TabIndex = 8;
+            // 
+            // StatisticsButton
+            // 
+            this.tableLayoutPanel1.SetColumnSpan(this.StatisticsButton, 2);
+            this.StatisticsButton.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.StatisticsButton.Location = new System.Drawing.Point(3, 514);
+            this.StatisticsButton.Name = "StatisticsButton";
+            this.StatisticsButton.Size = new System.Drawing.Size(794, 34);
+            this.StatisticsButton.TabIndex = 15;
+            this.StatisticsButton.Text = "Statistics";
+            this.StatisticsButton.UseVisualStyleBackColor = true;
+            this.StatisticsButton.Click += new System.EventHandler(this.StatisticsButton_Click);
             // 
             // OptionsTimer
             // 
@@ -242,5 +258,6 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.ProgressBar TokenGenerationProgressBar;
         private System.Windows.Forms.Timer OptionsTimer;
+        private System.Windows.Forms.Button StatisticsButton;
     }
 }

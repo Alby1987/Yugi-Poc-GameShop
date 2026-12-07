@@ -1,6 +1,7 @@
 ﻿using System.Drawing;
 using System.Windows.Forms;
 using Yugi_Poc_GameShop.PoCTools;
+using Yugi_Poc_GameShop.Model;
 
 namespace Yugi_Poc_GameShop.View
 {
@@ -10,7 +11,7 @@ namespace Yugi_Poc_GameShop.View
         {
         }
 
-        internal void SetText(RichTextBox richTextBox, Card card, bool newCard, bool knownCard = true)
+        internal void SetText(RichTextBox richTextBox, Card card, bool newCard, bool knownCard = true, CardStatus cardStatus = null)
         {
             richTextBox.Clear();
             if (card == null)
@@ -27,7 +28,16 @@ namespace Yugi_Poc_GameShop.View
             }
 
             var name = knownCard ? card.Name : "???";
+            if (cardStatus != null && !cardStatus.IsSeen)
+            {
+                name = $"{name} *";
+            }
+
             var description = knownCard ? card.Description : "???";
+            if (cardStatus != null)
+            {
+                description = $"{description}\n\nMain Deck = {cardStatus.MainDeck}\nSide Deck = {cardStatus.SideDeck}\nFusion Deck = {cardStatus.FusionDeck}";
+            }
 
             richTextBox.SelectionFont = new Font(richTextBox.Font, FontStyle.Bold);
             richTextBox.AppendText($"{name}\n\n");

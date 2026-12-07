@@ -115,7 +115,7 @@
             this.OpenOptionsButton.Name = "OpenOptionsButton";
             this.OpenOptionsButton.Size = new System.Drawing.Size(794, 54);
             this.OpenOptionsButton.TabIndex = 4;
-            this.OpenOptionsButton.Text = "Options";
+            this.OpenOptionsButton.Text = "Options and Statistics";
             this.OpenOptionsButton.UseVisualStyleBackColor = true;
             this.OpenOptionsButton.Click += new System.EventHandler(this.OpenOptionsButton_Click);
             // 

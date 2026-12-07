@@ -15,7 +15,7 @@ namespace Yugi_Poc_GameShop
             context.LoadGameSave();
             context.UpdatePoints(true);
             images.LoadImages();
-            _controls = new YgoControl[7];
+            _controls = new YgoControl[8];
             _controls[0] = new MenuControl(this, context)
             {
                 Dock = DockStyle.Fill
@@ -41,6 +41,10 @@ namespace Yugi_Poc_GameShop
                 Dock = DockStyle.Fill
             };
             _controls[6] = new ChatterControl(this, context)
+            {
+                Dock = DockStyle.Fill
+            };
+            _controls[7] = new StatisticsControl(this, context)
             {
                 Dock = DockStyle.Fill
             };
@@ -101,6 +105,13 @@ namespace Yugi_Poc_GameShop
             Controls.Clear();
             Controls.Add(_controls[6]);
             ((ChatterControl)_controls[6]).GetChatter(justUpdate);
+        }
+
+        internal void OpenStatistics()
+        {
+            _controls[7].Reset();
+            Controls.Clear();
+            Controls.Add(_controls[7]);
         }
     }
 }

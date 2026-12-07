@@ -14,6 +14,7 @@ namespace Yugi_Poc_GameShop.View
         private readonly bool _tradeCards;
         private readonly Images _images;
         private Dictionary<int, byte> _showCards;
+        private Dictionary<int, Yugi_Poc_GameShop.Model.CardStatus> _showCardsStatus;
         private int _currentSortColumn = -1;
         private SortOrder _currentSortOrder = SortOrder.Ascending;
 
@@ -35,6 +36,7 @@ namespace Yugi_Poc_GameShop.View
         public override void Reset()
         {
             _showCards = _context.GetCardListCopy();
+            _showCardsStatus = _context.GetCardListStatusCopy();
 
             ConfirmButton.Enabled = false;
 
@@ -70,6 +72,7 @@ namespace Yugi_Poc_GameShop.View
                 item.SubItems.Add("-");
                 item.SubItems.Add("-");
                 item.SubItems.Add("-");
+                item.SubItems.Add("-");
                 item.Tag = i;
                 LeftListView.Items.Add(item);
             }
@@ -85,6 +88,7 @@ namespace Yugi_Poc_GameShop.View
             {
                 int cardId = (int)item.Tag;
                 byte amount = _showCards.ContainsKey(cardId) ? _showCards[cardId] : (byte)0;
+                bool isSeen = !_showCardsStatus.ContainsKey(cardId) || _showCardsStatus[cardId].IsSeen;
                 var cardData = _context.GetCard(cardId);
                 item.Text = amount > 0 ? cardData.Name : "???";
                 item.BackColor = amount < 4 ? Color.LightBlue : Color.White;
@@ -92,6 +96,7 @@ namespace Yugi_Poc_GameShop.View
                 item.SubItems[2].Text = amount > 0 && cardData.VersionYugi ? "Y" : "-";
                 item.SubItems[3].Text = amount > 0 && cardData.VersionKaiba ? "K" : "-";
                 item.SubItems[4].Text = amount > 0 && cardData.VersionJoey ? "J" : "-";
+                item.SubItems[5].Text = amount > 0 && !isSeen ? "*" : "";
                 item.ImageKey = amount > 0 ? cardData.ImageName : _images.Unknown;
             }
 
@@ -110,8 +115,9 @@ namespace Yugi_Poc_GameShop.View
             var internalIndex = LeftListView.SelectedIndices.Count > 0 ? (int)LeftListView.SelectedItems[0].Tag : 0;
             var card = _context.GetCard(internalIndex);
             var amount = _showCards[internalIndex];
+            var status = amount > 0 ? _showCardsStatus[internalIndex] : null;
             CardPictureBox.Image = amount > 0 ? _images.ImageCache[card.ImageName] : _images.ImageCache[_images.Unknown];
-            SetText(DescriptionRichTextBox, card, false, amount > 0);
+            SetText(DescriptionRichTextBox, card, false, amount > 0, status);
         }
 
         private void UpperListView_DragEnter(object sender, DragEventArgs e)

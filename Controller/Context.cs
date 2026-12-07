@@ -17,6 +17,7 @@ namespace Yugi_Poc_GameShop
         private readonly PoCLibrary _library;
         private readonly PoCDecoder _decoder;
         private readonly Dictionary<int, byte> _playersCards = new Dictionary<int, byte>();
+        private readonly Dictionary<int, CardStatus> _playersCardsStatus = new Dictionary<int, CardStatus>();
         private readonly Random _random = new Random();
         private readonly string _libraryPath;
         private readonly string _imagePath;
@@ -24,6 +25,7 @@ namespace Yugi_Poc_GameShop
         private readonly List<int> _toRemove = new List<int>();
         private readonly List<int> _toAdd = new List<int>();
         private readonly Save _internalSave;
+        private readonly Statistics _statistics;
 
         internal CardFilter InstalledGames { get; private set; }
 
@@ -37,6 +39,7 @@ namespace Yugi_Poc_GameShop
             InstalledGames = installedGames;
             _internalSave = LoadSettings();
             UpdateTokens();
+            _statistics = new Statistics();
         }
 
         private Save LoadSettings()
@@ -89,7 +92,41 @@ namespace Yugi_Poc_GameShop
                     ushort word = BitConverter.ToUInt16(_saveData, i);
                     byte amount = (byte)(word & 0xFF);
                     _playersCards[(i - 0x14) / 2] = amount;
+                    byte mainDeck = (byte)((word >> 8) & 0x03);
+                    byte sideDeck = (byte)((word >> 10) & 0x03);
+                    byte fusionDeck = (byte)((word >> 12) & 0x03);
+                    bool isSeen = ((word >> 14) & 0x01) != 0;
+                    _playersCardsStatus[(i - 0x14) / 2] = new CardStatus(mainDeck, sideDeck, fusionDeck, isSeen);
                 }
+
+                var record = BitConverter.ToUInt32(_saveData, 0x1100);
+                _statistics.Wins = (ushort)(record & 0x7FFu);
+                _statistics.Losses = (ushort)((record >> 11) & 0x7FFu);
+                _statistics.Draws = (ushort)((record >> 22) & 0x3FFu);
+
+                ushort rawVolume = BitConverter.ToUInt16(_saveData, 0x00E);
+                _statistics.Volume = rawVolume == 0xFF ? (byte)0 : (byte)Math.Min(15, rawVolume >> 4);
+                _statistics.VideoMode = (VideoMode)BitConverter.ToUInt16(_saveData, 0x010);
+                _statistics.TotalCards = BitConverter.ToUInt16(_saveData, 0x012);
+
+                _statistics.YKLastGame = (LastGame)_saveData[0x10FD];
+                _statistics.YKStreak = _saveData[0x10FE];
+
+                _statistics.JForbiddenCards = _saveData[0x10F6] != 0;
+                _statistics.JLastGame = (LastGame)_saveData[0x10F7];
+                if (_statistics.JLastGame != LastGame.Unplayed)
+                {
+                    _statistics.JStreak = _saveData[0x10F8];
+                }
+
+                _statistics.JStarted = _saveData[0x10F9] != 0;
+                if (_statistics.JStarted)
+                {
+                    _statistics.JLevel = _saveData[0x10FA];
+                    _statistics.JInternalLevel = _saveData[0x10FB];
+                }
+
+                _statistics.JPreviousGamesCards = _saveData[0x10FC] != 0;
             }
         }
 
@@ -210,6 +247,11 @@ namespace Yugi_Poc_GameShop
         internal Dictionary<int, byte> GetCardListCopy()
         {
             return new Dictionary<int, byte>(_playersCards);
+        }
+
+        internal Dictionary<int, CardStatus> GetCardListStatusCopy()
+        {
+            return new Dictionary<int, CardStatus>(_playersCardsStatus);
         }
 
         internal string GetImagePath(string fileName)
@@ -493,6 +535,11 @@ namespace Yugi_Poc_GameShop
         internal int GetMaximumTokens()
         {
             return 4;
+        }
+
+        internal Statistics GetStatistics()
+        {
+            return _statistics;
         }
     }
 }

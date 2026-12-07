@@ -52,11 +52,13 @@
     <Compile Include="Controller\Context.cs" />
     <Compile Include="Helpers\CardFlipper.cs" />
     <Compile Include="Model\CardFilter.cs" />
+    <Compile Include="Model\CardStatus.cs" />
     <Compile Include="Model\ChatterState.cs" />
     <Compile Include="Model\Images.cs" />
     <Compile Include="Model\PathsFile.cs" />
     <Compile Include="Model\Paths.cs" />
     <Compile Include="Controller\StartChecks.cs" />
+    <Compile Include="Model\Statistics.cs" />
     <Compile Include="View\ChatterControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -68,6 +70,12 @@
     </Compile>
     <Compile Include="View\SplashScreenForm.Designer.cs">
       <DependentUpon>SplashScreenForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\StatisticsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\StatisticsControl.Designer.cs">
+      <DependentUpon>StatisticsControl.cs</DependentUpon>
     </Compile>
     <Compile Include="View\YgoGameShopForm.cs">
       <SubType>Form</SubType>
@@ -117,6 +125,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="View\SplashScreenForm.resx">
       <DependentUpon>SplashScreenForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\StatisticsControl.resx">
+      <DependentUpon>StatisticsControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\YgoGameShopForm.resx">
       <DependentUpon>YgoGameShopForm.cs</DependentUpon>
